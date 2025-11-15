@@ -1,0 +1,56 @@
+.table-wrapper {
+    padding: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+.records {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.records th,
+.records td {
+    border: 1px solid #e6e6e6;
+    padding: 8px;
+    text-align: left;
+}
+
+.records thead {
+    background: #f4f4f4;
+}
+
+.row:hover {
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.actions button {
+    margin-right: 6px;
+    &.btn{
+        cursor: pointer;
+      }
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px;
+}
+
+.error {
+    color: #c00;
+}
+
+.loading {
+    color: #333;
+}
+
+.viewport {
+    height: 600px;
+    width: 100%;
+    overflow: auto;
+    display: block;
+  }
+
+  
