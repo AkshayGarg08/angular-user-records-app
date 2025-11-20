@@ -1,5 +1,9 @@
 <div class="table-wrapper">
     <h2>All User Records</h2>
+    <div class="search-row">
+        <input [(ngModel)]="value" type="text">
+        <button (click)="searchResult(value)">Search</button>
+    </div>
     @if (loading) {
     <div class="loading">Loading…</div>
     }

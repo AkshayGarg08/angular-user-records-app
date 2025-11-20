@@ -19,9 +19,11 @@ export class TableComponent implements OnInit, OnDestroy {
 
   records: PersonRecord[] = [];
   tableHeaders: string[] = [];
+  originalRecords: PersonRecord[] = []; 
   loading = true;
   error = '';
   editingRow: number | null = null;
+  value: string ='';
 
   constructor(
     private readonly userDataService: UserDataService,
@@ -40,6 +42,7 @@ export class TableComponent implements OnInit, OnDestroy {
         next: (data) => {
           // console.log(data);
           this.records = data ?? [];
+          this.originalRecords = [...this.records];
           this.tableHeaders = this.records.length ? Object.keys(this.records[0]) : [];
         },
         error: (err) => {
@@ -75,6 +78,16 @@ export class TableComponent implements OnInit, OnDestroy {
       return;
     }
     this.goToDetails(item);
+  }
+
+  searchResult(term: string){
+    if(!term) {
+      this.records = [...this.originalRecords];
+      return;
+    };
+    this.records = this.originalRecords.filter(d =>
+      d.name?.toLowerCase().startsWith(term.toLowerCase())
+    );
   }
 
   ngOnDestroy(): void {
